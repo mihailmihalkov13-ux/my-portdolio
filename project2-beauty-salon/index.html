@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Салон красоты "Блеск" — Лендинг</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, rgba(199,163,141,0.9), rgba(199,163,141,0.7)), url('https://images.unsplash.com/photo-1560066984-138dadb4c035?w=1920') center/cover;
+            color: white;
+            text-align: center;
+            padding: 100px 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        header h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        header p {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            max-width: 600px;
+        }
+
+        .btn {
+            background: #8b5a2b;
+            color: white;
+            padding: 15px 40px;
+            text-decoration: none;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            transition: transform 0.3s, background 0.3s;
+        }
+
+        .btn:hover {
+            background: #6d4720;
+            transform: scale(1.05);
+        }
+
+        /* Navigation */
+        nav {
+            background: #2c2c2c;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav ul {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            list-style: none;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 1rem;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #c7a38d;
+        }
+
+        /* Sections */
+        section {
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            color: #2c2c2c;
+        }
+
+        /* Services */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: #f9f6f4;
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .service-card h3 {
+            margin-bottom: 15px;
+            color: #2c2c2c;
+        }
+
+        .service-card .price {
+            color: #8b5a2b;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        /* Gallery */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-grid img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 15px;
+            transition: transform 0.3s;
+        }
+
+        .gallery-grid img:hover {
+            transform: scale(1.03);
+        }
+
+        /* Reviews */
+        .reviews-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .review-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        .review-card .stars {
+            color: #f4c430;
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+        }
+
+        .review-card p {
+            font-style: italic;
+            margin-bottom: 15px;
+            color: #555;
+        }
+
+        .review-card .author {
+            font-weight: bold;
+            color: #2c2c2c;
+        }
+
+        /* Contact */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+
+        .contact-form input,
+        .contact-form textarea,
+        .contact-form select {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        .contact-form textarea {
+            height: 120px;
+            resize: vertical;
+        }
+
+        .contact-info {
+            padding: 20px;
+        }
+
+        .contact-info h3 {
+            margin-bottom: 20px;
+            color: #2c2c2c;
+        }
+
+        .contact-info p {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Footer */
+        footer {
+            background: #2c2c2c;
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2.2rem;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Салон красоты "Блеск"</h1>
+        <p>Профессиональный уход за вашими волосами и ногтями. Создаём красоту с любовью к деталям.</p>
+        <a href="#contact" class="btn">Записаться онлайн</a>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="#services">Услуги</a></li>
+            <li><a href="#gallery">Галерея</a></li>
+            <li><a href="#reviews">Отзывы</a></li>
+            <li><a href="#contact">Контакты</a></li>
+        </ul>
+    </nav>
+
+    <section id="services">
+        <h2>Наши Услуги</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">✂️</div>
+                <h3>Стрижка и укладка</h3>
+                <p>Модные стрижки для женщин и мужчин. Укладки на любой случай.</p>
+                <span class="price">от 1 500 ₽</span>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">💅</div>
+                <h3>Маникюр</h3>
+                <p>Классический, европейский, гель-лак. Дизайн ногтей.</p>
+                <span class="price">от 1 200 ₽</span>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🎨</div>
+                <h3>Окрашивание</h3>
+                <p>Колорирование, мелирование, балаяж. Премиальные красители.</p>
+                <span class="price">от 3 000 ₽</span>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">💆</div>
+                <h3>Уход за волосами</h3>
+                <p>Кератиновое выпрямление, ботокс для волос, восстановление.</p>
+                <span class="price">от 4 000 ₽</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery">
+        <h2>Наши Работы</h2>
+        <div class="gallery-grid">
+            <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=600" alt="Работа 1">
+            <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=600" alt="Работа 2">
+            <img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=600" alt="Работа 3">
+            <img src="https://images.unsplash.com/photo-1519699047748-de8e457a634e?w=600" alt="Работа 4">
+        </div>
+    </section>
+
+    <section id="reviews">
+        <h2>Отзывы Клиентов</h2>
+        <div class="reviews-container">
+            <div class="review-card">
+                <div class="stars">★★★★★</div>
+                <p>"Лучший салон в городе! Девочки просто волшебницы. Уже 2 года ходю только сюда."</p>
+                <span class="author">— Анна К.</span>
+            </div>
+            <div class="review-card">
+                <div class="stars">★★★★★</div>
+                <p>"Делала колорирование — результат превзошёл ожидания. Наконец-то нашла своего мастера!"</p>
+                <span class="author">— Елена М.</span>
+            </div>
+            <div class="review-card">
+                <div class="stars">★★★★★</div>
+                <p>"Приятная атмосфера, вежливый персонал и отличный результат. Рекомендую!"</p>
+                <span class="author">— Дмитрий В.</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2>Записаться</h2>
+        <div class="contact-container">
+            <form class="contact-form">
+                <input type="text" placeholder="Ваше имя" required>
+                <input type="tel" placeholder="Телефон" required>
+                <select required>
+                    <option value="">Выберите услугу</option>
+                    <option>Стрижка и укладка</option>
+                    <option>Маникюр</option>
+                    <option>Окрашивание</option>
+                    <option>Уход за волосами</option>
+                </select>
+                <input type="date" required>
+                <input type="time" required>
+                <button type="submit" class="btn" style="width: 100%; border: none; cursor: pointer;">Записаться</button>
+            </form>
+            <div class="contact-info">
+                <h3>Контакты</h3>
+                <p>📍 ул. Красоты, д. 25</p>
+                <p>📞 +7 (999) 234-56-78</p>
+                <p>🕐 Пн-Сб: 9:00 - 21:00</p>
+                <p>🕐 Вс: 10:00 - 18:00</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 Салон красоты "Блеск" | Все права защищены</p>
+    </footer>
+</body>
+</html>

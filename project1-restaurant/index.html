@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ресторан "Итальянец" — Лендинг</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, rgba(0,0,0,0.7), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1920') center/cover;
+            color: white;
+            text-align: center;
+            padding: 100px 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        header h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        header p {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            max-width: 600px;
+        }
+
+        .btn {
+            background: #c9a227;
+            color: white;
+            padding: 15px 40px;
+            text-decoration: none;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            transition: transform 0.3s, background 0.3s;
+        }
+
+        .btn:hover {
+            background: #b8911f;
+            transform: scale(1.05);
+        }
+
+        /* Navigation */
+        nav {
+            background: #1a1a1a;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav ul {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            list-style: none;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 1rem;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #c9a227;
+        }
+
+        /* Sections */
+        section {
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            color: #1a1a1a;
+        }
+
+        /* Menu */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .menu-item {
+            background: #f9f9f9;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-10px);
+        }
+
+        .menu-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .menu-item-content {
+            padding: 20px;
+        }
+
+        .menu-item h3 {
+            margin-bottom: 10px;
+            color: #1a1a1a;
+        }
+
+        .menu-item .price {
+            color: #c9a227;
+            font-size: 1.3rem;
+            font-weight: bold;
+        }
+
+        /* About */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-content img {
+            width: 100%;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        /* Contact */
+        #contact {
+            background: linear-gradient(135deg, rgba(26,26,26,0.9), rgba(26,26,26,0.85)), url('https://images.unsplash.com/photo-1559329007-40df8a9345d8?w=1920') center/cover fixed;
+            color: white;
+            padding: 100px 20px;
+            margin: 0;
+            max-width: 100%;
+        }
+
+        #contact h2 {
+            color: #c9a227;
+        }
+
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: rgba(255,255,255,0.1);
+            padding: 40px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            background: rgba(255,255,255,0.9);
+        }
+
+        .contact-form input::placeholder,
+        .contact-form textarea::placeholder {
+            color: #666;
+        }
+
+        .contact-form textarea {
+            height: 150px;
+            resize: vertical;
+        }
+
+        /* Footer */
+        footer {
+            background: #1a1a1a;
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2.2rem;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Ресторан "Итальянец"</h1>
+        <p>Аутентичная итальянская кухня в самом сердце города. Свежие ингредиенты, рецепты из Тосканы, уютная атмосфера.</p>
+        <a href="#contact" class="btn">Забронировать столик</a>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="#menu">Меню</a></li>
+            <li><a href="#about">О нас</a></li>
+            <li><a href="#contact">Контакты</a></li>
+        </ul>
+    </nav>
+
+    <section id="menu">
+        <h2>Наше Меню</h2>
+        <div class="menu-grid">
+            <div class="menu-item">
+                <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600" alt="Пицца Маргарита">
+                <div class="menu-item-content">
+                    <h3>Пицца Маргарита</h3>
+                    <p>Классическая пицца с моцареллой, томатами и базиликом</p>
+                    <span class="price">от 590 ₽</span>
+                </div>
+            </div>
+            <div class="menu-item">
+                <img src="https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=600" alt="Паста Карбонара">
+                <div class="menu-item-content">
+                    <h3>Паста Карбонара</h3>
+                    <p>Спагетти с беконом, яичным желтком и пармезаном</p>
+                    <span class="price">от 690 ₽</span>
+                </div>
+            </div>
+            <div class="menu-item">
+                <img src="https://images.unsplash.com/photo-1551183053-bf91a1d81141?w=600" alt="Тирамису">
+                <div class="menu-item-content">
+                    <h3>Тирамису</h3>
+                    <p>Классический итальянский десерт с маскарпоне</p>
+                    <span class="price">от 450 ₽</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about">
+        <h2>О Нас</h2>
+        <div class="about-content">
+            <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600" alt="Интерьер ресторана">
+            <div>
+                <h3>Традиции и качество</h3>
+                <p>Наш ресторан работает с 2015 года. Мы привозим продукты напрямую из Италии: муку из Неаполя, оливковое масло из Тосканы, моцареллу из Сицилии.</p>
+                <br>
+                <p>Шеф-повар Марко Росси обучался в лучших ресторанах Рима и Милана. Каждое блюдо — это маленький шедевр.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2>Забронировать Столик</h2>
+        <form class="contact-form">
+            <input type="text" placeholder="Ваше имя" required>
+            <input type="tel" placeholder="Телефон" required>
+            <input type="date" required>
+            <input type="time" required>
+            <textarea placeholder="Пожелания (аллергии, особые запросы)"></textarea>
+            <button type="submit" class="btn" style="width: 100%; border: none; cursor: pointer;">Забронировать</button>
+        </form>
+    </section>
+
+    <footer>
+        <p>© 2026 Ресторан "Итальянец" | ул. Пушкина, д. 10</p>
+        <p>Тел: +7 (999) 123-45-67</p>
+    </footer>
+</body>
+</html>
